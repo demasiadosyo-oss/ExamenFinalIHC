@@ -1,0 +1,546 @@
+/* RESET Y VARIABLES (REGLA 60-30-10) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --naranja-coral: #FF6B4A;
+    --naranja-hover: #e55838;
+    --beige-fondo: #F5EFE6;
+    --beige-tarjeta: #FFFDF9;
+    --azul-ultramar: #122666;
+    --azul-hover: #0b1842;
+    --blanco: #ffffff;
+    --borde-suave: #E2D7C5;
+}
+
+body {
+    background-color: var(--beige-fondo);
+    color: var(--azul-ultramar);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* BARRA DE NAVEGACIÓN (NARANJA CORAL) */
+.navbar {
+    background-color: var(--naranja-coral);
+    color: var(--blanco);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(18, 38, 102, 0.15);
+}
+
+.nav-brand a {
+    color: var(--blanco);
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 1.5px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-links > a {
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.nav-links > a:hover {
+    color: var(--azul-ultramar);
+}
+
+/* MENÚ HAMBURGUESA Y DESPLEGABLE */
+.hamburger-container {
+    position: relative;
+}
+
+.hamburger-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 5px;
+}
+
+.hamburger-btn span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    background-color: var(--blanco);
+    border-radius: 2px;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 40px;
+    background-color: var(--beige-tarjeta);
+    min-width: 150px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(18, 38, 102, 0.15);
+    overflow: hidden;
+    border: 1px solid var(--borde-suave);
+}
+
+.dropdown-menu.mostrar {
+    display: block;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 12px 16px;
+    color: var(--azul-ultramar);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.dropdown-menu a:hover {
+    background-color: var(--beige-fondo);
+    color: var(--naranja-coral);
+}
+
+/* CONTENEDOR PRINCIPAL Y SECCIONES */
+main {
+    flex: 1;
+    padding: 2.5rem 5%;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.seccion {
+    display: none;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.seccion.activa {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* TÍTULOS EN NARANJA CORAL */
+h1, h2 {
+    color: var(--naranja-coral);
+}
+
+h2 {
+    font-size: 1.9rem;
+    margin-bottom: 0.5rem;
+}
+
+h3, h4 {
+    color: var(--azul-ultramar);
+}
+
+.subtitulo {
+    color: var(--azul-ultramar);
+    opacity: 0.85;
+    margin-bottom: 1.5rem;
+}
+
+/* 1. PANTALLA PRINCIPAL (¿QUÉ SOMOS?) */
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    background: var(--beige-tarjeta);
+    padding: 2.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--borde-suave);
+    box-shadow: 0 4px 15px rgba(18, 38, 102, 0.06);
+}
+
+.hero-texto h1 {
+    font-size: 2.4rem;
+    margin-bottom: 1rem;
+}
+
+.hero-texto p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--azul-ultramar);
+    margin-bottom: 1rem;
+}
+
+.hero-imagen img {
+    width: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+    max-height: 350px;
+    border: 2px solid var(--borde-suave);
+}
+
+/* 2. SECCIÓN MAPA */
+.mapa-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.mapa-mockup {
+    position: relative;
+    height: 360px;
+    background-color: #EAE1D3;
+    border-radius: 12px;
+    border: 2px solid var(--naranja-coral);
+    overflow: hidden;
+    margin-top: 1rem;
+}
+
+/* Cuadrícula simulando calles del mapa */
+.mapa-grid {
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(to right, var(--beige-tarjeta) 2px, transparent 2px),
+        linear-gradient(to bottom, var(--beige-tarjeta) 2px, transparent 2px);
+    background-size: 60px 60px;
+}
+
+.mapa-etiqueta-usuario {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    background: var(--azul-ultramar);
+    color: var(--blanco);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.pin {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    background-color: var(--naranja-coral);
+    color: var(--blanco);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    box-shadow: 0 3px 6px rgba(18, 38, 102, 0.3);
+    border: 2px solid var(--blanco);
+}
+
+.pin-1 { top: 25%; left: 30%; }
+.pin-2 { top: 55%; left: 65%; }
+.pin-3 { top: 20%; left: 75%; }
+
+.mapa-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.ubicacion-card {
+    background: var(--beige-tarjeta);
+    padding: 1rem;
+    border-radius: 10px;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    border: 1px solid var(--borde-suave);
+}
+
+.badge-numero {
+    background: var(--naranja-coral);
+    color: var(--blanco);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.ubicacion-card h4 {
+    margin-bottom: 4px;
+    color: var(--naranja-coral);
+}
+
+.ubicacion-card p {
+    font-size: 0.9rem;
+    color: var(--azul-ultramar);
+}
+
+/* 3. BANDEJA DE ENTRADA */
+.bandeja-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+}
+
+.lista-exposiciones {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.expo-item {
+    background: var(--beige-tarjeta);
+    padding: 1.2rem;
+    border-radius: 10px;
+    border: 2px solid var(--borde-suave);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.expo-item:hover, .expo-item.seleccionada {
+    border-color: var(--naranja-coral);
+    background-color: var(--blanco);
+}
+
+.expo-info h4 {
+    margin-bottom: 4px;
+    color: var(--azul-ultramar);
+}
+
+.expo-info p {
+    font-size: 0.85rem;
+    color: var(--azul-ultramar);
+    opacity: 0.8;
+}
+
+/* Estados con semáforo de colores */
+.estado {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.estado-activo {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.estado-eliminado {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.estado-movido {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.caja-comentarios {
+    background: var(--beige-tarjeta);
+    padding: 1.5rem;
+    border-radius: 10px;
+    border: 1px solid var(--borde-suave);
+}
+
+.caja-comentarios h3 {
+    color: var(--naranja-coral);
+}
+
+.texto-guia {
+    color: var(--azul-ultramar);
+    opacity: 0.8;
+    font-size: 0.95rem;
+    margin: 0.8rem 0;
+}
+
+.oculto {
+    display: none;
+}
+
+.historial-box {
+    max-height: 150px;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.comentario-burbuja {
+    background: var(--beige-fondo);
+    color: var(--azul-ultramar);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    border-left: 3px solid var(--naranja-coral);
+}
+
+textarea, input, select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 1rem;
+    border: 1px solid var(--borde-suave);
+    background-color: var(--blanco);
+    color: var(--azul-ultramar);
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+textarea:focus, input:focus, select:focus {
+    outline: none;
+    border-color: var(--naranja-coral);
+}
+
+/* 4. GRUPOS */
+.grupos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.grupo-card {
+    background: var(--beige-tarjeta);
+    padding: 1.5rem;
+    border-radius: 10px;
+    border: 1px solid var(--borde-suave);
+}
+
+.grupo-card h3 {
+    margin-bottom: 1rem;
+    color: var(--naranja-coral);
+}
+
+.grupo-card label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--azul-ultramar);
+    margin-bottom: 4px;
+}
+
+.lista-grupos {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.grupo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: var(--beige-fondo);
+    border-radius: 8px;
+    border: 1px solid var(--borde-suave);
+}
+
+.grupo-item h4 {
+    color: var(--azul-ultramar);
+}
+
+.grupo-item p, .grupo-item small {
+    color: var(--azul-ultramar);
+}
+
+/* BOTONES */
+.btn-primario {
+    background-color: var(--naranja-coral);
+    color: var(--blanco);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    width: 100%;
+    transition: background-color 0.2s;
+}
+
+.btn-primario:hover {
+    background-color: var(--naranja-hover);
+}
+
+.btn-secundario {
+    background-color: var(--azul-ultramar);
+    color: var(--blanco);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.btn-secundario:hover {
+    background-color: var(--azul-hover);
+}
+
+.btn-secundario:disabled {
+    background-color: #2a9d8f;
+    cursor: default;
+}
+
+/* MODAL REGISTRO */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(18, 38, 102, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+}
+
+.modal-contenido {
+    background: var(--beige-tarjeta);
+    padding: 2rem;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    border: 2px solid var(--naranja-coral);
+}
+
+.modal-contenido h3 {
+    margin-bottom: 1rem;
+    color: var(--naranja-coral);
+}
+
+.cerrar-modal {
+    position: absolute;
+    top: 12px; right: 16px;
+    font-size: 1.5rem;
+    color: var(--azul-ultramar);
+    cursor: pointer;
+}
+
+/* PIE DE PÁGINA (NARANJA CORAL) */
+footer {
+    background-color: var(--naranja-coral);
+    color: var(--blanco);
+    text-align: center;
+    padding: 1.2rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-top

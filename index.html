@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CULTUFEST - Exposiciones Culturales</title>
+    <!-- Enlace exacto según tu estructura de carpetas -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <header class="navbar">
+        <div class="nav-brand">
+            <a href="#inicio" onclick="mostrarSeccion('inicio')">CULTUFEST</a>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="#mapa" onclick="mostrarSeccion('mapa')">Mapa</a>
+            <a href="#registro" onclick="abrirModalRegistro()">Registro</a>
+            
+            <!-- Menú Hamburguesa (3 líneas) -->
+            <div class="hamburger-container">
+                <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menú adicional">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <!-- Opciones desplegables -->
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <a href="#bandeja" onclick="mostrarSeccion('bandeja')">Bandeja</a>
+                    <a href="#grupos" onclick="mostrarSeccion('grupos')">Grupos</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+        <!-- SECCIÓN 1: PANTALLA PRINCIPAL (¿QUÉ SOMOS?) -->
+        <section id="inicio" class="seccion activa">
+            <div class="hero-container">
+                <div class="hero-texto">
+                    <h1>¿Qué somos?</h1>
+                    <p>
+                        <strong>CULTUFEST</strong> es una plataforma móvil y web diseñada para conectar a los amantes del arte, la historia y la cultura con las mejores exposiciones de su ciudad. 
+                    </p>
+                    <p>
+                        Facilitamos el descubrimiento de eventos cercanos, la gestión de tus asistencias en tiempo real y la creación de comunidades para vivir experiencias culturales acompañadas.
+                    </p>
+                </div>
+                <div class="hero-imagen">
+                    <!-- Si guardas una foto en tu carpeta 'imagenes', usa: src="imagenes/cultura.jpg" -->
+                    <img src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=800&q=80" alt="Exposición de arte y cultura">
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: MAPA Y UBICACIONES CERCANAS -->
+        <section id="mapa" class="seccion">
+            <div class="mapa-layout">
+                <!-- Columna izquierda: Título y Mapa simulado -->
+                <div class="mapa-visual">
+                    <h2>Mapa</h2>
+                    <div class="mapa-mockup">
+                        <div class="mapa-grid"></div>
+                        <span class="mapa-etiqueta-usuario">📍 Tú estás aquí</span>
+                        
+                        <!-- 3 Pines simulados -->
+                        <div class="pin pin-1" title="Museo de Arte Moderno">1</div>
+                        <div class="pin pin-2" title="Centro Cultural Histórico">2</div>
+                        <div class="pin pin-3" title="Galería Contemporánea">3</div>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: Lista de 3 ubicaciones -->
+                <div class="mapa-lista">
+                    <h3>Exposiciones cercanas</h3>
+                    
+                    <div class="ubicacion-card">
+                        <span class="badge-numero">1</span>
+                        <div>
+                            <h4>Ecos del Pasado Prehispánico</h4>
+                            <p><strong>Lugar:</strong> Museo Nacional de Antropología</p>
+                            <p><strong>Fecha y Hora:</strong> 15 Dic 2026 - 10:00 AM</p>
+                        </div>
+                    </div>
+
+                    <div class="ubicacion-card">
+                        <span class="badge-numero">2</span>
+                        <div>
+                            <h4>Luz y Sombra: Arte Digital</h4>
+                            <p><strong>Lugar:</strong> Centro Cultural Metropolitano</p>
+                            <p><strong>Fecha y Hora:</strong> 18 Dic 2026 - 04:30 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="ubicacion-card">
+                        <span class="badge-numero">3</span>
+                        <div>
+                            <h4>Fotografía Urbana Contemporánea</h4>
+                            <p><strong>Lugar:</strong> Galería El Mirador</p>
+                            <p><strong>Fecha y Hora:</strong> 20 Dic 2026 - 06:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: BANDEJA DE ENTRADA Y COMENTARIOS -->
+        <section id="bandeja" class="seccion">
+            <h2>Bandeja de Entrada</h2>
+            <p class="subtitulo">Selecciona una exposición registrada para ver detalles o dejar un comentario.</p>
+
+            <div class="bandeja-grid">
+                <!-- Lista de exposiciones -->
+                <div class="lista-exposiciones">
+                    <div class="expo-item" onclick="seleccionarExpo(this, 'Ecos del Pasado Prehispánico')">
+                        <div class="expo-info">
+                            <h4>Ecos del Pasado Prehispánico</h4>
+                            <p>Museo Nacional de Antropología | 15 Dic - 10:00 AM</p>
+                        </div>
+                        <span class="estado estado-activo">Activo</span>
+                    </div>
+
+                    <div class="expo-item" onclick="seleccionarExpo(this, 'Luz y Sombra: Arte Digital')">
+                        <div class="expo-info">
+                            <h4>Luz y Sombra: Arte Digital</h4>
+                            <p>Centro Cultural Metropolitano | 18 Dic - 04:30 PM</p>
+                        </div>
+                        <span class="estado estado-movido">Movido de fecha</span>
+                    </div>
+
+                    <div class="expo-item" onclick="seleccionarExpo(this, 'Festival de Escultura en Madera')">
+                        <div class="expo-info">
+                            <h4>Festival de Escultura en Madera</h4>
+                            <p>Parque de las Artes | 10 Dic - 11:00 AM</p>
+                        </div>
+                        <span class="estado estado-eliminado">Eliminado</span>
+                    </div>
+                </div>
+
+                <!-- Caja de comentarios al seleccionar una expo -->
+                <div class="caja-comentarios">
+                    <h3>Comentarios de la Exposición</h3>
+                    <p id="expoSeleccionadaTexto" class="texto-guia">Haz clic en una exposición de la lista para comentar.</p>
+                    
+                    <div id="formularioComentario" class="oculto">
+                        <div id="historialComentarios" class="historial-box"></div>
+                        <textarea id="inputComentario" rows="3" placeholder="Escribe tu opinión o consulta sobre esta exposición..."></textarea>
+                        <button class="btn-primario" onclick="enviarComentario()">Enviar comentario</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: GRUPOS -->
+        <section id="grupos" class="seccion">
+            <h2>Grupos Culturales</h2>
+            <p class="subtitulo">No vayas solo. Únete a un grupo existente o crea uno nuevo para asistir acompañado.</p>
+
+            <div class="grupos-grid">
+                <!-- Opción A: Crear un grupo -->
+                <div class="grupo-card">
+                    <h3>Crear un Grupo</h3>
+                    <form id="formCrearGrupo" onsubmit="crearGrupo(event)">
+                        <label>Nombre del grupo:</label>
+                        <input type="text" id="nombreGrupo" required placeholder="Ej. Exploradores del Arte">
+                        
+                        <label>Exposición a asistir:</label>
+                        <select id="expoGrupo">
+                            <option value="Ecos del Pasado Prehispánico">Ecos del Pasado Prehispánico</option>
+                            <option value="Luz y Sombra: Arte Digital">Luz y Sombra: Arte Digital</option>
+                            <option value="Fotografía Urbana">Fotografía Urbana Contemporánea</option>
+                        </select>
+
+                        <label>Cupos disponibles:</label>
+                        <input type="number" id="cuposGrupo" min="2" max="15" value="4" required>
+
+                        <button type="submit" class="btn-primario">Crear Grupo</button>
+                    </form>
+                </div>
+
+                <!-- Opción B: Formar parte de un grupo -->
+                <div class="grupo-card">
+                    <h3>Unirse a un Grupo</h3>
+                    <div id="listaGruposDisponibles" class="lista-grupos">
+                        <div class="grupo-item">
+                            <div>
+                                <h4>Ruta Museos Fin de Semana</h4>
+                                <p>Expo: Ecos del Pasado Prehispánico</p>
+                                <small>Integrantes: 3 / 5</small>
+                            </div>
+                            <button class="btn-secundario" onclick="unirseGrupo(this)">Unirme</button>
+                        </div>
+
+                        <div class="grupo-item">
+                            <div>
+                                <h4>Amantes del Arte Digital</h4>
+                                <p>Expo: Luz y Sombra: Arte Digital</p>
+                                <small>Integrantes: 4 / 6</small>
+                            </div>
+                            <button class="btn-secundario" onclick="unirseGrupo(this)">Unirme</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL DE REGISTRO (Prototipo funcional al hacer clic en "Registro") -->
+    <div id="modalRegistro" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModalRegistro()">&times;</span>
+            <h3>Registro en CULTUFEST</h3>
+            <form onsubmit="procesarRegistro(event)">
+                <input type="text" placeholder="Nombre completo" required>
+                <input type="email" placeholder="Correo electrónico" required>
+                <input type="password" placeholder="Contraseña" required>
+                <button type="submit" class="btn-primario">Registrarme</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>&copy; 2026 CULTUFEST - Sistema de Exposiciones Culturales | Proyecto IHC y Tecnologías Móviles</p>
+    </footer>
+
+    <!-- Enlace exacto según tu estructura de carpetas -->
+    <script src="extras.js"></script>
+</body>
+</html>
